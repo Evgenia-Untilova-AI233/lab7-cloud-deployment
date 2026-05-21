@@ -3,6 +3,7 @@
 
 from flask import Flask, request, jsonify
 import numpy as np
+import os
 
 app = Flask(__name__)
 
@@ -30,13 +31,18 @@ def gauss_seidel(A, b, x0, eps=1e-3, max_iter=100):
 
     return x.tolist()
 
+@app.route('/')
+def home():
+    return jsonify({
+        "status": "online",
+        "service": "Gauss-Seidel API"
+    })
+
 @app.route('/calculate', methods=['GET'])
 def calculate():
 
-    # Значення x з URL
     x = float(request.args.get('x', 0))
 
-    # Система рівнянь
     A = [
         [16, 2, 8],
         [2, 13, -4],
@@ -45,7 +51,6 @@ def calculate():
 
     b = [-8, -2, -9]
 
-    # Початкове наближення
     x0 = [x, x, x]
 
     result = gauss_seidel(A, b, x0)
@@ -57,4 +62,10 @@ def calculate():
     })
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000)
+    port = int(os.environ.get("PORT", 5000))
+
+    app.run(
+        host='0.0.0.0',
+        port=port,
+        debug=False
+    )

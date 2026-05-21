@@ -1,20 +1,31 @@
-# Лабораторна робота №5
+# DevOps Cloud API
 
-## Тема
-Створення простого API
+## Author
+Унтілова Євгенія, АІ-233
 
-## Модель
+## Model
 Метод Зейделя (5 семестр)
 
-## Автор
-Унтілова Євгенія, група АІ-233
-
-## Технології
+## Technologies
 - Python
 - Flask
-- NumPy
+- Docker
+- GitHub Actions
+- Render
+- Trivy
 
-## Запуск
+## API Endpoint
 
-```bash
-py main.py
+/calculate?x=5
+
+## Deployment
+
+Cloud deployment виконано через Render.
+
+## CI/CD
+
+GitHub Actions:
+- syntax check
+- docker build
+- trivy security scan
+- auto deploy
