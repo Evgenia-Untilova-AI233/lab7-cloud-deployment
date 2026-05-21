@@ -6,7 +6,7 @@ import numpy as np
 import os
 
 app = Flask(__name__)
-
+env = os.environ.get("APP_ENV", "development")
 def gauss_seidel(A, b, x0, eps=1e-3, max_iter=100):
 
     A = np.array(A, dtype=float)
